@@ -110,6 +110,7 @@ need_fan_bg = true
 
 ```ini
 [common]
+poll_time = 15
 log_max_days = 7
 log_level = debug
 available_time = 30
@@ -118,6 +119,7 @@ only_dynamic = false
 repost = true
 global_black_words = 拼多多,恰饭,课程,免费领取
 sharelucky = false
+if_check_update = 1
 
 [cache]
 image_cache_days = 7
