@@ -4,7 +4,7 @@
 
 > __Notice!__
 >
-> 部分配置项只是写在这里，还没有代码去执行对应的操作，因此在正式版发布前，建议未生效的项保持默认值。
+> 部分配置项只是写在这里，还没有代码去执行对应的操作，注释开头带 * 的表示未实现的。
 >
 > 本页最后记录了个版本config.ini的更新记录，遇到config报错时可以查看一下。
 > 
@@ -17,18 +17,22 @@
 [common]
 # 轮询间隔，单位秒，不建议低于5s
 poll_time = 15
+# 轮询直播的间隔次数，直播的轮询延迟为poll_time x pool_live
+pool_live = 5
 # 日志保存时间，与Hoshino独立，日志目录为  ./log/
 log_max_days = 7
 # 日志等级，支持trace, debug, info, warn, error
 log_level = debug
 # 如果动态发布到现在的时间差长于这个，认为是旧动态并忽略。单位：分钟
 available_time = 30
-# 只推送视频内容
+# *只推送视频内容
 only_video = false
-# 只推送动态内容, only_video=ture 时本配置无效
+# *只推送动态内容, only_video=ture 时本配置无效
 only_dynamic = false
-# 是否推送转发内容，上面两个任意为true时本配置无效
+# *是否推送转发内容，上面两个任意为true时本配置无效
 repost = true
+# *是否推送直播开播，默认为开
+share_live = true
 # 全局屏蔽词，如果想看广告的话这里留空
 global_black_words = 拼多多,恰饭,课程,免费领取
 # 默认是否显示转发的抽奖动态，true或false。该选项可以使用指令为up单独配置。
@@ -51,9 +55,9 @@ guess_who = true
 [cache]
 # 素材图片缓存时间（包括图文动态、视频封面、专栏封面等。）0=不删除
 image_cache_days = 7
-# 是否缓存生成的动态卡片，命名方式： uid_nickname_dyid_type_oritype.png
+# *是否缓存生成的动态卡片，命名方式： uid_nickname_dyid_type_oritype.png
 dycard_cache = false
-# 动态卡片缓存时间，0=不删除
+# *动态卡片缓存时间，0=不删除
 dycard_cache_days = 7
 ```
 
@@ -78,15 +82,15 @@ cmd = admin
 
 ```ini
 [drawCard]
-# 卡片风格，支持web和app
+# *卡片风格，支持web和app
 style = web
 # 动态卡片宽度，默认680px
 width = 680 
-# 动态卡片最大长度，默认1200px
+# *动态卡片最大长度，默认1200px
 height_max = 1200
-# 元素缩放倍率，以680为基础。过小可能比例不协调，过大可能元素超出图片。
+# *元素缩放倍率，以680为基础。过小可能比例不协调，过大可能元素超出图片。
 box_size_agnification = 1.0
-# 图片的限制尺寸，单位px，作为长边
+# *图片的限制尺寸，单位px，作为长边
 # 所有单图图片都会被尝试缩放到这个范围内。
 # 其中image_min_size 是多图时，裁切出的正方形图片的大小
 image_max_size = 320
@@ -100,9 +104,9 @@ font_size_1 = 18
 font_size_2 = 14
 # 小字体，三连信息、视频(等)简介、视频(等)播放和弹幕信息，单位px
 font_size_3 = 12
-# 是否显示用户的头像框
+# *是否显示用户的头像框
 need_avatar = true
-# 是否显示用户的卡片背景（粉丝装扮）
+# *是否显示用户的卡片背景（粉丝装扮）
 need_fan_bg = true
 ```
 
